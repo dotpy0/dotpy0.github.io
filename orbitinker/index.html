@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbitinker: Space Idle – download</title>
+<meta name="description" content="Orbitinker: Space Idle – fire the magnet, build robots and send drones into space. Free on the App Store and Google Play.">
+<meta property="og:title" content="Orbitinker: Space Idle"><meta property="og:description" content="Small station. Big space scrap. Play free."><meta property="og:image" content="https://dotpy0.github.io/orbitinker/icon.webp">
+<link rel="icon" href="icon.webp">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:17px/1.5 system-ui,sans-serif;color:#F4ECFF;background:radial-gradient(ellipse at 50% 0,#4A2488,#1B0F3D 55%,#0B0620);text-align:center;padding:24px 16px 32px}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.logo{width:min(320px,82%);height:auto}
+h1{font-size:22px;line-height:1.25;margin:0}p{margin:0;color:#CDBEEB}
+.b{display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px;margin:6px 0 10px}
+a.s{display:block;padding:16px 18px;border-radius:18px;font-weight:800;font-size:18px;text-decoration:none;color:#1B1035;background:linear-gradient(#FFD45E,#FFB92E);box-shadow:0 5px 0 #C27A0C}
+a.s:focus-visible{outline:3px solid #7FE9FF;outline-offset:3px}
+a.s.alt{color:#F4ECFF;background:#3A2470;box-shadow:0 5px 0 #241450}
+.r{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.r img{width:100%;height:auto;border-radius:12px;display:block}
+small{color:#A795CF}small a{color:#CDBEEB}
+</style></head><body><main>
+<img class="logo" src="logo.webp" alt="Orbitinker">
+<h1>Fire the magnet. Build robots. Conquer space.</h1>
+<p>A cozy idle game. Free to play, works offline.</p>
+<div class="b" id="b">
+<a class="s" id="ios" href="https://apps.apple.com/app/apple-store/id6838068448?pt=129189668&amp;ct=web&amp;mt=8">Download on the App Store</a>
+<a class="s" id="and" href="https://play.google.com/store/apps/details?id=pl.orbitinker.game&amp;referrer=utm_source%3Dweb">Get it on Google Play</a>
+</div>
+<div class="r"><img src="shot1.webp" alt="Catching scrap with the magnet"><img src="shot2.webp" alt="The upgraded station"><img src="shot3.webp" alt="An assembled robot"></div>
+<small>Contains ads and in-app purchases · Rafał Kubisz · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></small>
+</main>
+<script>
+// ?s=meta / ?s=tiktok: source passed on to the store links, so installs can be counted per channel in both consoles
+(function(){var s=(new URLSearchParams(location.search).get("s")||"web").replace(/[^a-z0-9_-]/gi,"").slice(0,20)||"web",i=document.getElementById("ios"),a=document.getElementById("and"),u=navigator.userAgent;
+i.href=i.href.replace("ct=web","ct="+s);a.href=a.href.replace("utm_source%3Dweb","utm_source%3D"+s);
+if(/Android/i.test(u)){document.getElementById("b").insertBefore(a,i);i.className="s alt"}
+else if(/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))a.className="s alt"})();
+</script>
+</body></html>
