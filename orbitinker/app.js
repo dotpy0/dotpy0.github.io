@@ -1,26 +1,63 @@
-(() => {
- const shots=document.querySelector('.shots'), controls=[...document.querySelectorAll('[data-dir]')];
- const buttons=[...document.querySelectorAll('[data-shot]')], dialog=document.querySelector('#lightbox');
- const expanded=document.querySelector('#expanded'), caption=document.querySelector('#caption');
- let index=0,previous=null;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- function arrows(){const max=shots.scrollWidth-shots.clientWidth;controls[0].disabled=shots.scrollLeft<2;controls[1].disabled=shots.scrollLeft>=max-2}
- for(const btn of controls)btn.addEventListener('click',()=>shots.scrollBy({left:Number(btn.dataset.dir)*(shots.querySelector('.shot').offsetWidth+15),behavior:reduced.matches?'auto':'smooth'}));
- shots.addEventListener('scroll',arrows,{passive:true});addEventListener('resize',arrows);arrows();
- function select(i){index=(i+buttons.length)%buttons.length;let img=buttons[index].querySelector('img');expanded.src=img.src;expanded.alt=img.alt;caption.textContent=img.alt;}
- for(const [i,btn] of buttons.entries())btn.addEventListener('click',()=>{previous=btn;select(i);dialog.showModal()});
- dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
- dialog.querySelectorAll('[data-light]').forEach(btn=>btn.addEventListener('click',()=>select(index+Number(btn.dataset.light))));
- dialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();select(index+1)}if(e.key==='ArrowLeft'){e.preventDefault();select(index-1)}});
- dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
- dialog.addEventListener('close',()=>previous?.focus());
-})();
-
-// Retain the existing campaign attribution and preferred OS button order.
-(() => {
- const source=(new URLSearchParams(location.search).get('s')||'web').replace(/[^a-z0-9_-]/gi,'').slice(0,20)||'web';
- document.querySelectorAll('a[href*="apps.apple.com/"]').forEach(a=>{const url=new URL(a.href);url.searchParams.set('ct',source);a.href=url.href});
- document.querySelectorAll('a[href*="play.google.com/store/"]').forEach(a=>{const url=new URL(a.href);url.searchParams.set('referrer','utm_source='+source);a.href=url.href});
- if(source!=='web')document.querySelectorAll('.locale a').forEach(a=>{const url=new URL(a.href);url.searchParams.set('s',source);a.href=url.href});
- if(/Android/i.test(navigator.userAgent))document.querySelectorAll('.store-row').forEach(row=>row.prepend(row.querySelector('.google')));
-})();
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
+const menu=v=>{$('#menu').setAttribute('aria-expanded',v);$('#links').classList.toggle('open',v)}
+$('#menu').onclick=()=>menu(!$('#links').classList.contains('open'))
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#links').classList.contains('open')){menu(false);$('#menu').focus()}})
+const orbit=document.body.classList.contains('orbit')
+const params=new URLSearchParams(location.search)
+const source=(params.get('s')||'web').replace(/[^a-z0-9_-]/gi,'').slice(0,20)||'web'
+for(const a of all('.languages a')){
+ const u=new URL(a.href)
+ if(source!=='web')u.searchParams.set('s',source)
+ u.hash=location.hash
+ a.href=u.href
+}
+if(orbit){
+ for(const a of all('.ios,.android')){
+  const url=new URL(a.href)
+  if(a.classList.contains('ios'))url.searchParams.set('ct',source)
+  else url.searchParams.set('referrer','utm_source='+source)
+  a.href=url.href
+ }
+ for(let i=1;i<=27;i++){
+  const star=document.createElement('i')
+  star.style.cssText='left:'+((i*37)%99)+'%;top:'+((i*53)%94)+'%;animation-delay:-'+i*1.71+'s;animation-duration:'+(5+i%6)+'s'
+  $('.motes').append(star)
+ }
+}
+if(/Android/i.test(navigator.userAgent))all('.stores').forEach(row=>row.prepend(row.querySelector('.android')))
+const choices=all('.choice')
+choices.forEach((btn,i)=>btn.onclick=()=>{
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+ $('.planet').className='planet p'+i
+ $('.answer').textContent=btn.dataset.info
+})
+const list=$('.shots'),buttons=all('.shots button'),dialog=$('dialog')
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const adjust=()=>{
+ $('.back').disabled=list.scrollLeft<2
+ $('.forward').disabled=list.scrollWidth-list.clientWidth-list.scrollLeft<2
+}
+function move(dir){list.scrollBy({left:dir*(buttons[1].offsetLeft-buttons[0].offsetLeft),behavior:motion.matches?'instant':'smooth'})}
+$('.back').onclick=()=>move(-1)
+$('.forward').onclick=()=>move(1)
+list.addEventListener('scroll',adjust,{passive:true})
+new ResizeObserver(adjust).observe(list)
+adjust()
+let slide=0,start=0
+function show(n){
+ slide=(n+buttons.length)%buttons.length
+ const src=buttons[slide].querySelector('img')
+ $('dialog img').src=src.src
+ $('dialog img').alt=src.alt
+ $('output').textContent=(slide+1)+' / '+buttons.length
+ if(!dialog.open)dialog.showModal()
+}
+buttons.forEach((btn,i)=>btn.onclick=()=>show(i))
+$('.x').onclick=()=>dialog.close()
+$('.next').onclick=()=>show(slide+1)
+$('.prev').onclick=()=>show(slide-1)
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(slide+1);if(e.key==='ArrowLeft')show(slide-1)}
+dialog.ontouchstart=e=>start=e.touches[0].clientX
+dialog.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)show(slide-Math.sign(dx))}
