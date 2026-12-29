@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Lock: Screw Sort Puzzle</title>
+<meta name="theme-color" content="#fff9e9">
+<meta name="description" content="Twist out the screws, sort them by color and discover what’s hiding under each layer of the picture.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Color Lock: Screw Sort Puzzle">
+<meta property="og:description" content="Twist out the screws, sort them by color and discover what’s hiding under each layer of the picture.">
+<meta property="og:image" content="https://dotpy0.github.io/colorlock/assets/cat.webp">
+<link rel="canonical" href="https://dotpy0.github.io/colorlock/en/">
+<link rel="alternate" hreflang="pl" href="https://dotpy0.github.io/">
+<link rel="alternate" hreflang="en" href="https://dotpy0.github.io/colorlock/en/">
+<link rel="icon" href="../assets/icon.webp">
+<link rel="preload" href="../assets/cat.webp" as="image">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../app.js"></script>
+</head>
+<body id="top" class="color">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C14 9 15 10 24 12C15 14 14 15 12 24C10 15 9 14 0 12C9 10 10 9 12 0Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="offline" viewBox="0 0 24 24"><path d="M2 2l20 20M2 8q1-1 3-2m4-1q7-2 13 3M5 12q2-2 4-2m5-.3q3 .3 5 2.3M8.5 16q3-3 7 0M12 20h.01"/></symbol>
+<symbol id="game" viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 2 5 6l1 5c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/></symbol>
+<symbol id="apple" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M17.04 12.62c-.03-2.95 2.41-4.38 2.52-4.45-1.38-2.02-3.52-2.3-4.28-2.33-1.8-.19-3.55 1.08-4.46 1.08-.94 0-2.36-1.06-3.89-1.03-1.97.03-3.81 1.17-4.82 2.94-2.08 3.6-.53 8.88 1.46 11.79.99 1.42 2.15 3 3.68 2.94 1.49-.06 2.05-.95 3.85-.95 1.78 0 2.31.95 3.86.91 1.6-.02 2.61-1.43 3.57-2.86 1.15-1.63 1.61-3.24 1.63-3.32-.04-.01-3.09-1.18-3.12-4.72ZM14.1 3.92c.8-1 1.35-2.36 1.2-3.72-1.16.05-2.62.8-3.46 1.78-.74.86-1.4 2.27-1.23 3.57 1.32.1 2.66-.65 3.49-1.63Z"/></symbol>
+<symbol id="google" viewBox="0 0 32 34"><g stroke="none"><path fill="#42c1fc" d="M2 1.5Q1 2 1 4v26q0 2 1 2.5L18 17Z"/><path fill="#16dc88" d="M2 1.5q1-1 3 0l18 10.1L17.6 17Z"/><path fill="#ff4459" d="M2 32.5q1 1 3 0l18-10.1L17.6 17Z"/><path fill="#ffd041" d="m23 11.6 6.4 3.6q2.7 1.8 0 3.6L23 22.4 17.6 17Z"/></g></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="../assets/icon.webp" alt="" width="44" height="44">Color Lock</a>
+<nav id="links" aria-label="Menu"><a href="#gameplay">How to play</a><a href="#explore">Collection</a><a href="#gallery">Gallery</a><a href="#support">Support</a></nav>
+<div class="tools"><div class="languages"><a lang="pl" hreflang="pl" href="../../" >PL</a><a lang="en" hreflang="en" href="./" aria-current="page">EN</a></div>
+<a class="gold" href="#download"><svg aria-hidden="true" class=""><use href="#download"/></svg>Get the game</a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header>
+<main>
+<section class="hero">
+<div class="sky"><img fetchpriority="high" src="../assets/cat.webp" alt=""><div class="motes" aria-hidden="true"></div></div>
+<div class="intro">
+<h1><img src="../assets/word.webp" alt="Color Lock"><span class="ribbon"><i></i>Screw Sort Puzzle<i></i></span></h1>
+<p>Twist out the screws, sort them by color and discover what’s hiding under each layer of the picture.</p><div class="stores"><a class="ios" rel="noopener" href="https://apps.apple.com/app/id6837955138"><svg aria-hidden="true" class=""><use href="#apple"/></svg><span><small>Download on the</small>App Store</span></a><a class="android" rel="noopener" href="https://play.google.com/store/apps/details?id=pl.colorlock.game&amp;referrer=utm_source%3Dweb"><svg aria-hidden="true" class=""><use href="#google"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+<div class="perks"><svg aria-hidden="true" class=""><use href="#game"/></svg>Free to play<em></em><svg aria-hidden="true" class=""><use href="#offline"/></svg>Play offline</div>
+</div>
+<a href="#gameplay" class="scroll" aria-label="How to play"><svg aria-hidden="true" class=""><use href="#down"/></svg></a>
+</section>
+<section class="life wrap block" id="gameplay">
+<div class="label"><svg aria-hidden="true" class=""><use href="#star"/></svg>How to play<svg aria-hidden="true" class=""><use href="#star"/></svg></div>
+<h2>Which screw comes out first?</h2>
+<div class="trio"><article><div class="kit k0"></div><h3>Pick a screw</h3><p>Tap any exposed screw. Remove the last screw from a plate and it drops away, revealing new colors underneath.</p></article>
+<article><div class="kit k1"></div><h3>Match three</h3><p>Three matching screws close a box. Other colors wait in the tray, so keep an eye on those empty slots!</p></article>
+<article><div class="kit k2"></div><h3>Clear the board</h3><p>Remove every plate before the tray fills up. See how many stars you earned, then check your collection.</p></article></div>
+</section>
+<section id="explore" class="cosmos">
+<div class="wrap block">
+<div class="metrics"><div><b>1000+</b><span>levels</span></div><div><b>15</b><span>worlds</span></div><div><b>75</b><span>pictures</span></div><div><b>3</b><span>stars per level</span></div></div>
+<div class="picker">
+<div class="illustration" aria-hidden="true"><div class="planet"></div></div>
+<div class="selection"><div class="label"><svg aria-hidden="true" class=""><use href="#star"/></svg>Collection<svg aria-hidden="true" class=""><use href="#star"/></svg></div><h2>What’s coming apart today?</h2>
+<div class="choices"><button class="choice" aria-pressed="true" data-info="Big eyes, a tiny beak and a flurry of bright feathers. Which wing has a screw that matches your box?">Owl</button><button class="choice" aria-pressed="false" data-info="One wing mirrors the other. Can you spot two screws of the same color before you make your first move?">Butterfly</button><button class="choice" aria-pressed="false" data-info="From the red nose cone down to the flames, how many different screw colors can you spot?">Rocket</button></div>
+<p class="answer" aria-live="polite">Big eyes, a tiny beak and a flurry of bright feathers. Which wing has a screw that matches your box?</p></div>
+</div>
+</div></section>
+<section class="wrap block gallery" id="gallery">
+<div class="label"><svg aria-hidden="true" class=""><use href="#star"/></svg>Gallery<svg aria-hidden="true" class=""><use href="#star"/></svg></div><h2>A peek inside the game</h2>
+<div class="rail"><button class="back" aria-label="Previous"><svg aria-hidden="true" class=""><use href="#down"/></svg></button>
+<div class="shots"><button type="button"><img width="900" height="1600" loading="lazy" src="../assets/screen-1.webp" alt="Unscrew the cat"><svg aria-hidden="true" class=""><use href="#expand"/></svg></button>
+<button type="button"><img width="900" height="1600" loading="lazy" src="../assets/screen-2.webp" alt="Map of fifteen worlds"><svg aria-hidden="true" class=""><use href="#expand"/></svg></button>
+<button type="button"><img width="900" height="1600" loading="lazy" src="../assets/screen-3.webp" alt="Picture collection"><svg aria-hidden="true" class=""><use href="#expand"/></svg></button>
+<button type="button"><img width="900" height="1600" loading="lazy" src="../assets/screen-4.webp" alt="Palm tree puzzle"><svg aria-hidden="true" class=""><use href="#expand"/></svg></button>
+<button type="button"><img width="900" height="1600" loading="lazy" src="../assets/screen-5.webp" alt="Daily watermelon challenge"><svg aria-hidden="true" class=""><use href="#expand"/></svg></button>
+<button type="button"><img width="900" height="1600" loading="lazy" src="../assets/screen-6.webp" alt="Three-star finish"><svg aria-hidden="true" class=""><use href="#expand"/></svg></button></div>
+<button class="forward" aria-label="Next"><svg aria-hidden="true" class=""><use href="#down"/></svg></button></div>
+</section>
+<section id="support" class="wrap block">
+<div class="label"><svg aria-hidden="true" class=""><use href="#star"/></svg>FAQ<svg aria-hidden="true" class=""><use href="#star"/></svg></div><h2>Questions and answers</h2>
+<div class="questions">
+<details><summary>What if my tray is almost full?</summary><p>Look for a way to finish a box. You can also use a hint, undo a move or add a slot to your tray.</p></details>
+<details><summary>Can I play offline?</summary><p>Yes, you can solve levels offline. Some events require an internet connection.</p></details>
+<details><summary>Is there a colorblind mode?</summary><p>Yes. If the screw colors are hard to tell apart, turn on colorblind mode in the game settings.</p></details>
+<details><summary>How much does the game cost?</summary><p>Color Lock is free to play with ads and optional purchases, including an option to remove ads.</p></details>
+<details><summary>How can I get help?</summary><p>Send your device model, game version and a description of the issue to <a href="mailto:contact@zently.me">contact@zently.me</a>.</p></details>
+</div></section>
+<section class="download" id="download"><div class="wrap">
+<img src="../assets/icon.webp" width="82" height="82" loading="lazy" alt="">
+<h2>Ready for your first puzzle?</h2><div class="stores"><a class="ios" rel="noopener" href="https://apps.apple.com/app/id6837955138"><svg aria-hidden="true" class=""><use href="#apple"/></svg><span><small>Download on the</small>App Store</span></a><a class="android" rel="noopener" href="https://play.google.com/store/apps/details?id=pl.colorlock.game&amp;referrer=utm_source%3Dweb"><svg aria-hidden="true" class=""><use href="#google"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+<p>Free to play with ads and in-app purchases.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 ZENTLY APP</span><a href="mailto:contact@zently.me">contact@zently.me</a><a href="../../privacy.html">Privacy policy</a><a href="../../terms.html">Terms</a><a href="#top">Back to top</a></div></footer>
+<dialog aria-label="Gallery"><button class="x" aria-label="Close"><svg aria-hidden="true" class=""><use href="#close"/></svg></button><button class="prev" aria-label="Previous"><svg aria-hidden="true" class=""><use href="#down"/></svg></button><img alt=""><button class="next" aria-label="Next"><svg aria-hidden="true" class=""><use href="#down"/></svg></button><output></output></dialog>
+</body></html>

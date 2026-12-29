@@ -1,0 +1,4 @@
+@font-face{font-family:Fredoka;src:url('fredoka-latin-wght-normal.woff2') format('woff2');font-weight:300 700;font-display:swap;}
+@font-face{font-family:Fredoka;src:url('fredoka-latin-ext-wght-normal.woff2') format('woff2');font-weight:300 700;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF;}
+@font-face{font-family:Nunito;src:url('nunito-latin-wght-normal.woff2') format('woff2');font-weight:200 1000;font-display:swap;}
+@font-face{font-family:Nunito;src:url('nunito-latin-ext-wght-normal.woff2') format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF;}
